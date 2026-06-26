@@ -11,7 +11,7 @@ BULK_DISCOUNT = 0.10
 
 
 def calculate_tax(amount):
-    return amount * TAX_RATE
+    return round(amount * TAX_RATE, 2)
 
 
 def discounted_line_total(product_id, quantity):
