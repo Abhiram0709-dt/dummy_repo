@@ -8,6 +8,7 @@ from app.services import pricing_service
 
 
 def create_order(user_id, items):
+    """Create and persist an order for a known user. Raises on unknown user."""
     user = store.get_user(user_id)
     if user is None:
         raise ValueError("unknown user")
@@ -17,6 +18,7 @@ def create_order(user_id, items):
 
 
 def get_order_summary(order_id):
+    """Return a display summary for an order, or None if it does not exist."""
     order = store.get_order(order_id)
     if order is None:
         return None

@@ -6,6 +6,7 @@ from app.data import store
 
 
 def get_user_profile(user_id):
+    """Return a public-facing user profile, or None if the user is unknown."""
     user = store.get_user(user_id)
     if user is None:
         return None
