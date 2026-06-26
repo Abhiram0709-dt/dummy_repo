@@ -23,7 +23,27 @@ _PRODUCT_CACHE = {}
 
 
 def get_user(user_id):
-    return _USERS.get(user_id)
+    user = _USERS.get(user_id)
+    if user is None:
+        return None
+    enriched = dict(user)
+    order_count = 0
+    spend = 0.0
+    for order in _ORDERS.values():
+        if order.get("user_id") != user_id:
+            continue
+        order_count += 1
+        spend += order.get("total", 0.0)
+    if user["vip"] or spend > 500.0 or order_count >= 10:
+        tier = "gold"
+    elif spend > 100.0 or order_count >= 3:
+        tier = "silver"
+    else:
+        tier = "bronze"
+    enriched["tier"] = tier
+    enriched["order_count"] = order_count
+    enriched["lifetime_spend"] = round(spend, 2)
+    return enriched
 
 
 def get_product(product_id):
