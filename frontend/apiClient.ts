@@ -6,10 +6,13 @@ export interface OrderItem {
   quantity: number;
 }
 
-export async function createOrder(userId: number, items: OrderItem[]): Promise<any> {
-  const response = await fetch("/api/orders", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+export async function createOrder(
+  userId: number,
+  items: OrderItem[]
+): Promise<any> {
+  const response = await fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ user_id: userId, items }),
   });
   return response.json();
@@ -22,5 +25,5 @@ export async function fetchOrder(orderId: number): Promise<any> {
 
 export function formatOrderSummary(order: any): string {
   const lines = order.products.map((p: any) => `${p.quantity} x ${p.name}`);
-  return `${lines.join(", ")} — total $${order.total.toFixed(2)}`;
+  return `${lines.join(', ')} — total $${order.total.toFixed(2)}`;
 }
