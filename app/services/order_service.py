@@ -6,6 +6,19 @@ API route layer.
 from app.data import store
 from app.services import pricing_service
 
+TAX_RATE = 0.08
+
+
+def _compute_tax(amount):
+    return round(amount * TAX_RATE, 2)
+
+
+def _line_total(product_id, quantity):
+    product = store.get_product(product_id)
+    if product is None:
+        return 0.0
+    return product["price"] * quantity
+
 
 def create_order(user_id, items):
     """Create and persist an order for a known user. Raises on unknown user."""
