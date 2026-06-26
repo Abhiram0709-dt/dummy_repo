@@ -38,3 +38,7 @@ def route_get_user(user_id):
 
 def route_list_products():
     return _response("ok", products=store.list_products())
+
+
+def route_health():
+    return _response("ok", service="order-backend")

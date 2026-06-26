@@ -1,9 +1,9 @@
 [project]
 name = "order-backend"
-version = "0.1.0"
+version = "0.2.0"
 description = "Compact layered order management backend"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["python-dateutil>=2.8"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]

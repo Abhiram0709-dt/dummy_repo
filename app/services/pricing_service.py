@@ -5,13 +5,13 @@ service and indirectly by the API routes.
 """
 from app.data import store
 
-TAX_RATE = 0.08
+DEFAULT_TAX_RATE = 0.08
 BULK_THRESHOLD = 10
 BULK_DISCOUNT = 0.10
 
 
 def calculate_tax(amount):
-    return round(amount * TAX_RATE, 2)
+    return round(amount * DEFAULT_TAX_RATE, 2)
 
 
 def discounted_line_total(product_id, quantity):
