@@ -19,7 +19,6 @@ _PRODUCTS = {
 
 _ORDERS = {}
 _ORDER_SEQ = [1000]
-_PRODUCT_CACHE = {}
 
 
 def get_user(user_id):
@@ -47,11 +46,7 @@ def get_user(user_id):
 
 
 def get_product(product_id):
-    if product_id in _PRODUCT_CACHE:
-        return _PRODUCT_CACHE[product_id]
-    product = _PRODUCTS.get(product_id)
-    _PRODUCT_CACHE[product_id] = product
-    return product
+    return _PRODUCTS.get(product_id)
 
 
 def list_products():
