@@ -18,10 +18,6 @@ def _response(status, **data):
 def route_create_order(payload):
     user_id = payload.get("user_id")
     items = payload.get("items")
-    if not isinstance(user_id, int):
-        raise ValueError("user_id must be an integer")
-    if not items:
-        raise ValueError("items required")
     order = order_service.create_order(user_id, items)
     return _response("created", order_id=order["id"])
 
